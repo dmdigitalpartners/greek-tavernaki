@@ -27,7 +27,7 @@ const encoded = (p) => p.split('/').map(encodeURIComponent).join('/');
 const HEROES = [
   { file: 'Visual Assets/greek food.webp', pages: ['pages/menu.html'] },
   { file: 'Visual Assets/about us pic.webp', pages: ['pages/about.html'] },
-  { file: 'Visual Assets/parties-hero.webp', pages: ['pages/parties.html'] },
+  { file: 'Visual Assets/parties-hero-live.webp', pages: ['pages/parties.html'] },
   { file: 'Visual Assets/atmosphere-exterior.webp', pages: ['pages/contact.html'] },
 ];
 
