@@ -157,7 +157,7 @@ const t = {
     footer_nav_contact:  'Контакти',
     footer_nav_reserve:  'Резервации',
     footer_copyright:    '© 2025 Tavernaki · Всички права запазени',
-    footer_delivery:     'Доставка чрез Glovo · Wolt · Takeaway.com',
+    footer_delivery:     'Доставка чрез Glovo · Wolt',
     // Menu hero
     menu_hero_title: 'Нашето меню',
     menu_hero_label: 'Пловдив · България',
@@ -263,7 +263,6 @@ const t = {
     cat_menu_toggle:       'Категории',
     aria_order_glovo:      'Поръчайте от Glovo',
     aria_order_wolt:       'Поръчайте от Wolt',
-    aria_order_takeaway:   'Поръчайте от Takeaway',
     // Image alt text
     alt_logo:          'Тавернаки — Автентична гръцка таверна',
     alt_hero_home:     'Тавернаки — Автентична гръцка кухня в Пловдив',
@@ -415,7 +414,7 @@ const t = {
     footer_nav_contact:  'Contact',
     footer_nav_reserve:  'Reservations',
     footer_copyright:    '© 2025 Tavernaki · All rights reserved',
-    footer_delivery:     'Delivery via Glovo · Wolt · Takeaway.com',
+    footer_delivery:     'Delivery via Glovo · Wolt',
     // Menu hero
     menu_hero_title: 'Our Menu',
     menu_hero_label: 'Plovdiv · Bulgaria',
@@ -521,7 +520,6 @@ const t = {
     cat_menu_toggle:       'Categories',
     aria_order_glovo:      'Order from Glovo',
     aria_order_wolt:       'Order from Wolt',
-    aria_order_takeaway:   'Order from Takeaway',
     // Image alt text
     alt_logo:          'Tavernaki — Authentic Greek Taverna',
     alt_hero_home:     'Tavernaki — Authentic Greek Cuisine in Plovdiv',
