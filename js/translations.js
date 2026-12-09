@@ -30,7 +30,7 @@ const t = {
     nav_home:    'Начало',
     nav_menu:    'Меню',
     nav_about:   'За нас',
-    nav_parties: 'Тържества',
+    nav_parties: 'Събития',
     nav_gallery: 'Галерия',
     nav_contact: 'Контакти',
     nav_reserve: 'Резервирай маса',
@@ -139,6 +139,7 @@ const t = {
     day_sat: 'Събота',
     day_sun: 'Неделя',
     delivery_label: 'Поръчайте онлайн чрез',
+    delivery_phone: 'По телефона',
     // Reserve CTA
     cta_label:    'Резервации',
     cta_title:    'Заповядайте в Тавернаки',
@@ -237,7 +238,7 @@ const t = {
     // Page titles — per-page (all pages)
     page_title_about:    'За нас | Тавернаки — Гръцки ресторант с история · Пловдив',
     page_title_contact:  'Контакти & Работно Време | Тавернаки · Пловдив',
-    page_title_parties:  'Тържества & Специални Поводи | Тавернаки · Пловдив',
+    page_title_parties:  'Събития & Специални Поводи | Тавернаки · Пловдив',
     // Meta descriptions — per-page (all pages)
     meta_desc_about:    'Над 5 години автентична гръцка кухня в Пловдив. Рецепти от шеф Димитри, пресни сезонни продукти и домашна атмосфера в Тавернаки.',
     meta_desc_contact:  'Тавернаки — бул. Пещерско шосе 28а, Пловдив. Отворено всеки ден от 10:00. Тел: 0877 64 62 06. Безплатен паркинг.',
@@ -247,7 +248,7 @@ const t = {
     og_title_menu:    'Меню — 90 гръцки ястия | Тавернаки · Пловдив',
     og_title_about:   'За нас | Тавернаки — Гръцки ресторант с история · Пловдив',
     og_title_contact: 'Контакти & Работно Време | Тавернаки · Пловдив',
-    og_title_parties: 'Тържества & Специални Поводи | Тавернаки · Пловдив',
+    og_title_parties: 'Събития & Специални Поводи | Тавернаки · Пловдив',
     // OG descriptions — all pages
     og_desc_home:    'Автентичната гръцка кухня, традиционно поднесена с любов. Пресни сезонни продукти и домашна рецептура в Пловдив.',
     og_desc_menu:    '90 гръцки ястия — салати, скара, риба, морски дарове, паста, мезета и обедно меню. Тавернаки, Пловдив.',
@@ -263,6 +264,7 @@ const t = {
     cat_menu_toggle:       'Категории',
     aria_order_glovo:      'Поръчайте от Glovo',
     aria_order_wolt:       'Поръчайте от Wolt',
+    aria_order_phone:      'Поръчайте по телефона',
     // Image alt text
     alt_logo:          'Тавернаки — Автентична гръцка таверна',
     alt_hero_home:     'Тавернаки — Автентична гръцка кухня в Пловдив',
@@ -396,6 +398,7 @@ const t = {
     day_sat: 'Saturday',
     day_sun: 'Sunday',
     delivery_label: 'Order online via',
+    delivery_phone: 'By phone',
     // Reserve CTA
     cta_label:    'Reservations',
     cta_title:    'Welcome to Tavernaki',
@@ -520,6 +523,7 @@ const t = {
     cat_menu_toggle:       'Categories',
     aria_order_glovo:      'Order from Glovo',
     aria_order_wolt:       'Order from Wolt',
+    aria_order_phone:      'Order by phone',
     // Image alt text
     alt_logo:          'Tavernaki — Authentic Greek Taverna',
     alt_hero_home:     'Tavernaki — Authentic Greek Cuisine in Plovdiv',
