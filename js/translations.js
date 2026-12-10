@@ -158,7 +158,7 @@ const t = {
     footer_nav_contact:  'Контакти',
     footer_nav_reserve:  'Резервации',
     footer_copyright:    '© 2025 Tavernaki · Всички права запазени',
-    footer_delivery:     'Доставка чрез Glovo · Wolt',
+    footer_delivery:     'Доставка чрез Glovo · Wolt · Bolt',
     // Menu hero
     menu_hero_title: 'Нашето меню',
     menu_hero_label: 'Пловдив · България',
@@ -418,7 +418,7 @@ const t = {
     footer_nav_contact:  'Contact',
     footer_nav_reserve:  'Reservations',
     footer_copyright:    '© 2025 Tavernaki · All rights reserved',
-    footer_delivery:     'Delivery via Glovo · Wolt',
+    footer_delivery:     'Delivery via Glovo · Wolt · Bolt',
     // Menu hero
     menu_hero_title: 'Our Menu',
     menu_hero_label: 'Plovdiv · Bulgaria',
