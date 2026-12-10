@@ -264,6 +264,7 @@ const t = {
     cat_menu_toggle:       'Категории',
     aria_order_glovo:      'Поръчайте от Glovo',
     aria_order_wolt:       'Поръчайте от Wolt',
+    aria_order_bolt:       'Поръчайте от Bolt',
     aria_order_phone:      'Поръчайте по телефона',
     // Image alt text
     alt_logo:          'Тавернаки — Автентична гръцка таверна',
@@ -523,6 +524,7 @@ const t = {
     cat_menu_toggle:       'Categories',
     aria_order_glovo:      'Order from Glovo',
     aria_order_wolt:       'Order from Wolt',
+    aria_order_bolt:       'Order from Bolt',
     aria_order_phone:      'Order by phone',
     // Image alt text
     alt_logo:          'Tavernaki — Authentic Greek Taverna',
