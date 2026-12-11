@@ -446,7 +446,7 @@ const t = {
     cta_sub:      'Book a table or call us directly and we\'ll take care of everything else. Every evening is special with us.',
     cta_btn_call: 'Call: 0877 64 62 06',
     cta_btn_wa:   'WhatsApp reservation',
-    cta_info:     'Open every day 10:00 — 00:00 · Free parking · Accessible for people with disabilities',
+    cta_info:     'Open every day from 10:00 · Free parking · Accessible for people with disabilities',
     // Footer
     footer_slogan:       'Authentic Greek cuisine, traditionally served with love',
     footer_social:       'Social Media',
