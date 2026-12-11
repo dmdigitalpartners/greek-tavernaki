@@ -4,7 +4,7 @@ Newest first. Status: **local** (verified on this machine), **production** (veri
 
 ## 2026-12-11 — first cycle, branch `feat/seo-growth-system`
 
-All entries are **local**. Nothing is deployed.
+All entries are **production**: approved and deployed 2026-12-11 (commit `056744e`). `seo-check` passed against the live domain; no console or HTTP errors on five pages, mobile and desktop. Search effects are **recrawl**.
 
 ### No visible change
 
@@ -20,7 +20,7 @@ All entries are **local**. Nothing is deployed.
 | `.vercelignore`, `.gitignore` | Keep agent files and docs off the website; track agents, skills and rules but not local settings | `git check-ignore` |
 | SEO agent, verifier, rule, four commands, `docs/seo/` | Repeatable process | — |
 
-### Visible change (awaiting approval)
+### Visible change (approved 2026-12-11)
 
 | Change | Where |
 |---|---|

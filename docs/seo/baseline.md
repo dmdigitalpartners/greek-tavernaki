@@ -18,7 +18,7 @@ Our own checklist for tracking progress. **It is not a Google score and does not
 | Measurement, maintainability | 5% | 25 (1/4) | 75 (3/4) | Pass: automated check, check covers drift bugs, documented process. Fail: no current Search Console data | Call and direction tracking (Microsoft Clarity loads after consent; no call or direction events are set up) |
 | **Weighted total** | 100% | **64** | **82** | | |
 
-The directions link and the visitor questions are visual changes awaiting approval. Dropping them lowers Local to 67 and GEO/AEO to 50, and the total to 78.
+The directions link and the visitor questions were approved and deployed on 2026-12-11. Scores and lab timings were measured locally before deployment.
 
 ## Performance, local lab
 

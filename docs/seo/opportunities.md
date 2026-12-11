@@ -5,7 +5,6 @@ Updated 2026-12-11. "Visual" means ask before doing it.
 | ID | P | Item | Evidence | Effort | Risk | Visual | Needs | Validate by |
 |---|---|---|---|---|---|---|---|---|
 | O1 | P0 | Remove or redirect the stale `greek-tavernaki.vercel.app` | 200, no noindex, no canonical, old title, Takeaway links | Minutes | Low | No | Owner finds the account | URL returns 308 or 404 |
-| O2 | P1 | Deploy this branch | Fixes are local only | Minutes | Low | Includes visual changes | Approval | `/seo-check production` |
 | O3 | P1 | Claim and complete Google Business Profile | Listing showed "Claim this business" on 2026-12-11; brand ranked behind Maps and platforms (Aug) | Ongoing | Low | No | Owner | Calls, directions, brand position |
 | O4 | P1 | Fresh Search Console export and striking-distance pass | Newest data is 9 days from August | 30 min | None | No | Owner export | — |
 | O5 | P1 | Consistent address, hours, email in directories | 28 vs 28а; 23:00 vs 00:00; old email | 1 h | Low | No | Owner | Spot check |
