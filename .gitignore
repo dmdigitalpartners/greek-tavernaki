@@ -4,8 +4,11 @@ node_modules/
 # Vercel
 .vercel/
 
-# Claude Code (local config — paths are machine-specific)
-.claude/
+# Claude Code: local settings stay out; the shared SEO agent, skills and rules are versioned
+.claude/*
+!.claude/agents/
+!.claude/skills/
+!.claude/rules/
 .impeccable/
 
 # Claude Code temp files
@@ -27,3 +30,6 @@ brand_assets/allergen-icons/*.png
 .env.local
 .env.*.local
 .vercel
+
+# Internal notes that must not be published (this repository is public)
+docs/seo/private-notes.md

@@ -14,11 +14,11 @@ function setLang(lang) {
 const t = {
   bg: {
     // Page titles
-    page_title_home: 'Tavernaki — Гръцки ресторант в Пловдив',
+    page_title_home: 'Тавернаки (Tavernaki) — гръцки ресторант в Пловдив',
     page_title_menu: 'Меню — 90 гръцки ястия | Тавернаки · Пловдив',
     // Meta descriptions
     meta_desc_home: 'Тавернаки — гръцки ресторант в Пловдив. Автентична кухня, пресна риба и морски дарове, приготвени с любов в топла таверна атмосфера.',
-    meta_desc_menu: '90 гръцки ястия — салати, скара, риба, морски дарове, паста, мезета и обедно меню. Виж пълното меню на Тавернаки, Пловдив.',
+    meta_desc_menu: '90 гръцки ястия с цени: салати, предястия, скара, риба, морски дарове, паста и десерти. Пълното меню на Тавернаки, Пловдив.',
     skip_to_content: 'Към съдържанието',
     // 404 page
     notfound_title: 'Тази страница не съществува',
@@ -244,14 +244,14 @@ const t = {
     meta_desc_contact:  'Тавернаки — бул. Пещерско шосе 28а, Пловдив. Отворено всеки ден от 10:00. Тел: 0877 64 62 06. Безплатен паркинг.',
     meta_desc_parties:  'Рождени дни, годишнини и фирмени вечери в Тавернаки, Пловдив. Персонализирано меню, лятна градина, посветен персонал. Тел: 0877 64 62 06.',
     // OG titles — all pages
-    og_title_home:    'Тавернаки — Автентична гръцка кухня · Пловдив',
+    og_title_home:    'Тавернаки (Tavernaki) — гръцки ресторант в Пловдив',
     og_title_menu:    'Меню — 90 гръцки ястия | Тавернаки · Пловдив',
     og_title_about:   'За нас | Тавернаки — Гръцки ресторант с история · Пловдив',
     og_title_contact: 'Контакти & Работно Време | Тавернаки · Пловдив',
     og_title_parties: 'Събития & Специални Поводи | Тавернаки · Пловдив',
     // OG descriptions — all pages
     og_desc_home:    'Автентичната гръцка кухня, традиционно поднесена с любов. Пресни сезонни продукти и домашна рецептура в Пловдив.',
-    og_desc_menu:    '90 гръцки ястия — салати, скара, риба, морски дарове, паста, мезета и обедно меню. Тавернаки, Пловдив.',
+    og_desc_menu:    '90 гръцки ястия с цени: салати, предястия, скара, риба, морски дарове, паста и десерти. Тавернаки, Пловдив.',
     og_desc_about:   'Над 5 години автентична гръцка кухня с рецепти от шеф Димитри и пресни сезонни продукти. Тавернаки, Пловдив.',
     og_desc_contact: 'Тавернаки — бул. Пещерско шосе 28а, Пловдив. Отворено всеки ден от 10:00. Тел: 0877 64 62 06.',
     og_desc_parties: 'Рождени дни, годишнини, фирмени вечери в Тавернаки. Персонализирано меню, лятна градина. Тел: 0877 64 62 06.',
@@ -278,7 +278,7 @@ const t = {
     page_title_menu: 'Menu — 90 Greek Dishes | Tavernaki · Plovdiv',
     // Meta descriptions
     meta_desc_home: 'Tavernaki — Greek restaurant in Plovdiv. Authentic cuisine, fresh fish and seafood, prepared with love in a warm tavern atmosphere.',
-    meta_desc_menu: 'Full menu of Tavernaki — Plovdiv. Salads, appetizers, BBQ, fish, seafood, pasta and risotto.',
+    meta_desc_menu: 'The full Tavernaki menu with prices: salads, starters, grill, fish, seafood, pasta, risotto and desserts. Greek restaurant in Plovdiv.',
     skip_to_content: 'Skip to content',
     // 404 page
     notfound_title: 'This page doesn\'t exist',
@@ -511,7 +511,7 @@ const t = {
     og_title_parties: 'Celebrations & Special Occasions | Tavernaki · Plovdiv',
     // OG descriptions — all pages
     og_desc_home:    'Authentic Greek cuisine, traditionally served with love. Fresh seasonal ingredients and home-style recipes in Plovdiv.',
-    og_desc_menu:    '90 Greek dishes — salads, BBQ, fish, seafood, pasta, dips and lunch menu. Tavernaki, Plovdiv.',
+    og_desc_menu:    '90 Greek dishes with prices: salads, starters, grill, fish, seafood, pasta and desserts. Tavernaki, Plovdiv.',
     og_desc_about:   'Over 5 years of authentic Greek cuisine with recipes by Chef Dimitri and fresh seasonal ingredients. Tavernaki, Plovdiv.',
     og_desc_contact: 'Tavernaki — 28a Peshtersko Shose Blvd, Plovdiv. Open every day from 10:00. Tel: 0877 64 62 06.',
     og_desc_parties: 'Birthdays, anniversaries, corporate dinners at Tavernaki. Personalised menu, summer garden. Tel: 0877 64 62 06.',

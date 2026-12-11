@@ -10,10 +10,18 @@
  * Exits 1 if any ERROR is found, so it can gate a commit or CI step.
  */
 
+import { readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
 const ORIGIN = (process.argv[2] || 'http://localhost:3000').replace(/\/$/, '');
 const CANONICAL_ORIGIN = 'https://www.tavernaki-plovdiv.com';
 
-const ROUTES = ['/', '/menu', '/about', '/contact', '/parties'];
+// Routes come from the files on disk, so a new page under pages/ is checked (and
+// flagged if it is missing from the sitemap) without anyone editing this list.
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const ROUTES = ['/', ...readdirSync(ROOT + 'pages')
+  .filter(f => f.endsWith('.html'))
+  .map(f => '/' + f.replace(/\.html$/, ''))];
 
 const errors = [];
 const warnings = [];
@@ -162,6 +170,132 @@ for (const [route, html] of pages) {
     const status = checked.get(href);
     if (status >= 400) err(route, `broken internal link → ${href} (HTTP ${status})`);
   }
+}
+
+// --- regression guards (each one is a bug this site has actually had) -------
+
+// Load the translation table and menu data exactly as the browser would.
+const loadScript = async (path, expr) => {
+  const res = await fetch(ORIGIN + path);
+  if (!res.ok) { err(path, `HTTP ${res.status}`); return null; }
+  const src = await res.text();
+  try { return new Function('window', `${src}\n;return ${expr};`)({}); }
+  catch (e) { err(path, `could not evaluate: ${e.message}`); return null; }
+};
+const i18n = await loadScript('/js/translations.js', 't');
+const dishes = await loadScript('/js/menu-data.js', 'window.menuData');
+
+const unescapeHtml = s => s?.replace(/&amp;/g, '&').replace(/&quot;/g, '"');
+const assets = new Map();
+
+for (const [route, html] of pages) {
+  const markup = html.replace(/<script\b[\s\S]*?<\/script>/gi, '').replace(/<!--[\s\S]*?-->/g, '');
+
+  // Hero preload must name the same candidates as the <img>, or phones download both
+  const hero = markup.match(/<div class="page-hero-bg">\s*(<img\b[^>]*>)/i)?.[1];
+  if (hero && attr(hero, 'srcset')) {
+    const preload = tags(markup, 'link').find(l => attr(l, 'rel') === 'preload' && attr(l, 'as') === 'image');
+    if (preload && attr(preload, 'imagesrcset') !== attr(hero, 'srcset')) {
+      err(route, 'hero preload imagesrcset does not match the hero <img> srcset (double download)');
+    }
+    if (preload && attr(preload, 'imagesizes') !== attr(hero, 'sizes')) {
+      err(route, 'hero preload imagesizes does not match the hero <img> sizes (double download)');
+    }
+  }
+
+  if (i18n) {
+    // Every translatable element needs a string in both languages
+    for (const [, key] of markup.matchAll(/\bdata-i18n(?:-aria|-alt)?="([^"]+)"/g)) {
+      for (const lang of ['bg', 'en']) {
+        const value = i18n[lang]?.[key];
+        if (value === undefined) err(route, `translation key "${key}" missing for ${lang}`);
+        else if (!String(value).trim()) err(route, `translation key "${key}" is empty for ${lang}`);
+      }
+    }
+    // applyLang() overwrites title/description at runtime; Google renders JS, so
+    // a mismatch means the indexed text is not the text in the source.
+    const page = route === '/' ? 'home' : route.slice(1);
+    const pairs = [
+      ['<title>', textOf(html, 'title'), i18n.bg[`page_title_${page}`]],
+      ['meta description', metaContent(html, 'description'), i18n.bg[`meta_desc_${page}`]],
+    ];
+    for (const [label, inHtml, inJs] of pairs) {
+      if (inJs !== undefined && unescapeHtml(inHtml) !== inJs) {
+        (label === '<title>' ? err : warn)(route, `${label} in HTML differs from translations.js: "${inHtml}" vs "${inJs}"`);
+      }
+    }
+  }
+
+  // Local images, video and posters must exist, including every responsive candidate
+  const urls = [
+    ...[...markup.matchAll(/\b(?:src|data-src|poster)="([^"]+)"/gi)].map(m => m[1]),
+    ...[...markup.matchAll(/\b(?:image)?srcset="([^"]+)"/gi)]
+      .flatMap(m => m[1].split(',').map(c => c.trim().split(/\s+/)[0])),
+    ...tags(markup, 'link').filter(l => attr(l, 'rel') === 'preload').map(l => attr(l, 'href')),
+  ].filter(u => u && !/^(https?:|data:|\/\/|tel:)/i.test(u) && /\.(webp|png|jpe?g|svg|mp4)(\?|$)/i.test(u));
+
+  for (const url of new Set(urls)) {
+    const path = '/' + url.replace(/^\//, '');
+    if (!assets.has(path)) assets.set(path, (await fetch(ORIGIN + encodeURI(decodeURI(path)), { method: 'HEAD' })).status);
+    if (assets.get(path) >= 400) err(route, `missing asset ${url} (HTTP ${assets.get(path)})`);
+  }
+
+  // Opening hours: the structured data must agree with the table people read
+  // (the table lists Monday to Sunday in order)
+  const shown = [...markup.matchAll(/class="hours-time"[^>]*>\s*(\d\d:\d\d)\s*[—–-]\s*(\d\d:\d\d)/g)]
+    .map(m => `${m[1]}-${m[2]}`);
+  const spec = html.match(/"openingHoursSpecification":\s*(\[[\s\S]*?\}\s*\])/)?.[1];
+  if (shown.length === 7 && spec) {
+    try {
+      const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+      const slots = JSON.parse(spec);
+      days.forEach((day, i) => {
+        const slot = slots.find(x => [x.dayOfWeek].flat().includes(day));
+        const declared = slot && `${slot.opens}-${slot.closes}`;
+        if (declared !== shown[i]) err(route, `${day} hours: JSON-LD says ${declared}, page shows ${shown[i]}`);
+      });
+    } catch (e) { err(route, `could not compare opening hours: ${e.message}`); }
+  }
+}
+
+// Menu structured data must match the menu people can see
+const menuHtml = pages.get('/menu');
+if (menuHtml && dishes) {
+  const block = menuHtml.match(/<script[^>]*data-menu-schema[^>]*>([\s\S]*?)<\/script>/i)?.[1];
+  if (!block) err('/menu', 'Menu JSON-LD missing — run npm run build');
+  else {
+    try {
+      const menu = JSON.parse(block);
+      const items = menu.hasMenuSection.flatMap(s => s.hasMenuItem);
+      if (items.length !== dishes.length) err('/menu', `Menu JSON-LD has ${items.length} items, menu-data.js has ${dishes.length} — run npm run build`);
+      const pageLang = menuHtml.match(/<html[^>]*\blang="([^"]+)"/i)?.[1];
+      if (!menu.inLanguage?.startsWith(pageLang)) err('/menu', `Menu JSON-LD inLanguage "${menu.inLanguage}" does not match page lang "${pageLang}"`);
+      for (const d of dishes) {
+        const item = items.find(i => i.name === d.name_bg);
+        if (!item) err('/menu', `dish "${d.name_bg}" not in Menu JSON-LD — run npm run build`);
+        else {
+          if (d.price != null && item.offers?.price !== d.price.toFixed(2)) err('/menu', `price drift for "${d.name_bg}" — run npm run build`);
+          if ((item.description || '') !== (d.description_bg || '')) err('/menu', `description drift for "${d.name_bg}" — run npm run build`);
+        }
+      }
+    } catch (e) { err('/menu', `Menu JSON-LD unreadable: ${e.message}`); }
+  }
+}
+
+// Phone number: one value everywhere, in links, structured data and visible text
+const PHONE = '359877646206';
+const checkPhones = (where, text) => {
+  for (const [, n] of text.matchAll(/(?:href="tel:|"telephone":\s*")(\+?[\d ]+)/g)) {
+    if (n.replace(/\D/g, '') !== PHONE) err(where, `unexpected phone number ${n}`);
+  }
+  // Bulgarian mobile numbers written for people: 08xx xx xx xx or +359 8xx ...
+  for (const [n] of text.matchAll(/(?<![\w.\/-])(?:\+359[ ]?|0)8[789]\d(?:[ ]?\d){6}(?![\w])/g)) {
+    if (n.replace(/\D/g, '').replace(/^0/, '359') !== PHONE) err(where, `unexpected phone number ${n}`);
+  }
+};
+for (const [route, html] of pages) checkPhones(route, html.replace(/<!--[\s\S]*?-->/g, ''));
+if (i18n) {
+  for (const lang of ['bg', 'en']) checkPhones(`translations.js (${lang})`, Object.values(i18n[lang] || {}).join('\n'));
 }
 
 // --- sitemap + robots -------------------------------------------------------

@@ -52,10 +52,10 @@ const ALLERGEN_META = {
 };
 
 const CATEGORY_SCHEMA_NAMES = {
-  salads: 'Salads', starters: 'Starters', appetizers: 'Appetizers',
-  specialties: 'Specialties', 'bbq-meat': 'Grilled & Meat Dishes',
-  'pan-meat': 'Pan-Fried Dishes', pasta: 'Pasta & Risotto', fish: 'Fish & Seafood',
-  desserts: 'Desserts',
+  salads: 'Салати', starters: 'Стартери', appetizers: 'Предястия',
+  specialties: 'Специалитети', 'bbq-meat': 'Месни ястия на скара',
+  'pan-meat': 'Месни ястия на тиган', pasta: 'Паста и ризото', fish: 'Риба и морски дарове',
+  desserts: 'Десерти',
 };
 const CATEGORY_ORDER = ['salads', 'starters', 'appetizers', 'specialties', 'bbq-meat', 'pan-meat', 'pasta', 'fish', 'desserts'];
 
@@ -166,16 +166,16 @@ const menuSchema = {
   '@context': 'https://schema.org',
   '@type': 'Menu',
   '@id': 'https://www.tavernaki-plovdiv.com/menu#menu',
-  name: 'Tavernaki Menu',
-  inLanguage: 'en',
+  name: 'Меню на Тавернаки',
+  inLanguage: 'bg-BG',
   hasMenuSection: CATEGORY_ORDER.map((cat) => ({
     '@type': 'MenuSection',
     name: CATEGORY_SCHEMA_NAMES[cat],
     hasMenuItem: dishes
       .filter((d) => d.category === cat)
       .map((d) => {
-        const item = { '@type': 'MenuItem', name: d.name_en };
-        if (d.description_en) item.description = d.description_en;
+        const item = { '@type': 'MenuItem', name: d.name_bg };
+        if (d.description_bg) item.description = d.description_bg;
         if (d.price != null) {
           item.offers = { '@type': 'Offer', price: d.price.toFixed(2), priceCurrency: 'EUR' };
           const ref = UNIT_REFERENCE[d.price_unit];
