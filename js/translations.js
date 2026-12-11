@@ -13,6 +13,26 @@ function setLang(lang) {
 
 const t = {
   bg: {
+    // Directions + contact-page questions
+    directions_link: 'Упътване в Google Maps',
+    faq_title: 'Преди да ни посетите',
+    faq_book_q: 'Как да резервирам маса?',
+    faq_book_a: 'Обадете се на 0877 64 62 06.',
+    faq_hours_q: 'Какво е работното време?',
+    faq_hours_a: 'Отворено е всеки ден от 10:00. От понеделник до събота работим до 00:00, а в неделя до 23:30.',
+    faq_parking_q: 'Има ли паркинг?',
+    faq_parking_a: 'Да, за гостите на ресторанта паркингът е безплатен. Намираме се на бул. Пещерско шосе 28а в кв. Младежки хълм.',
+    faq_delivery_q: 'Правите ли доставки?',
+    faq_delivery_a: 'Да. Можете да поръчате през Glovo, Wolt или Bolt, както и по телефона.',
+    faq_garden_q: 'Имате ли лятна градина?',
+    faq_garden_a: 'Да. Освен топлата вътрешна зала имаме и лятна градина.',
+    faq_music_q: 'Има ли жива гръцка музика?',
+    faq_music_a: 'При специални поводи организираме тематични вечери с гостуващи оркестри от Гърция. Обадете се, за да научите кога е следващата.',
+    faq_lunch_q: 'Предлагате ли обедно меню?',
+    faq_lunch_a: 'Да, всеки делничен ден предлагаме обедно меню от прясно приготвени ястия.',
+    faq_events_q: 'Мога ли да организирам рожден ден или фирмена вечеря?',
+    faq_events_a: 'Да, посрещаме рождени дни, годишнини и фирмени вечери.',
+    faq_events_link: 'Вижте страницата за събития',
     // Page titles
     page_title_home: 'Тавернаки (Tavernaki) — гръцки ресторант в Пловдив',
     page_title_menu: 'Меню — 90 гръцки ястия | Тавернаки · Пловдив',
@@ -157,7 +177,7 @@ const t = {
     footer_nav_gallery:  'Галерия',
     footer_nav_contact:  'Контакти',
     footer_nav_reserve:  'Резервации',
-    footer_copyright:    '© 2025 Tavernaki · Всички права запазени',
+    footer_copyright:    '© 2026 Tavernaki · Всички права запазени',
     footer_delivery:     'Доставка чрез Glovo · Wolt · Bolt',
     // Menu hero
     menu_hero_title: 'Нашето меню',
@@ -273,6 +293,26 @@ const t = {
     alt_parties_hero:  'Тавернаки — тържества и специални поводи',
   },
   en: {
+    // Directions + contact-page questions
+    directions_link: 'Get directions in Google Maps',
+    faq_title: 'Before you visit',
+    faq_book_q: 'How do I book a table?',
+    faq_book_a: 'Call us on 0877 64 62 06.',
+    faq_hours_q: 'What are your opening hours?',
+    faq_hours_a: 'We are open every day from 10:00. Monday to Saturday until 00:00, Sunday until 23:30.',
+    faq_parking_q: 'Is there parking?',
+    faq_parking_a: 'Yes, parking is free for restaurant guests. You will find us at 28a Peshtersko Shose Blvd, Mladezhki Halm.',
+    faq_delivery_q: 'Do you deliver?',
+    faq_delivery_a: 'Yes. You can order through Glovo, Wolt or Bolt, or by phone.',
+    faq_garden_q: 'Do you have a summer garden?',
+    faq_garden_a: 'Yes. Besides the indoor dining room we have a summer garden.',
+    faq_music_q: 'Is there live Greek music?',
+    faq_music_a: 'On special occasions we host themed evenings with guest orchestras from Greece. Call us to find out when the next one is.',
+    faq_lunch_q: 'Do you serve a lunch menu?',
+    faq_lunch_a: 'Yes, every weekday we serve a lunch menu of freshly prepared dishes.',
+    faq_events_q: 'Can I host a birthday or a company dinner?',
+    faq_events_a: 'Yes, we host birthdays, anniversaries and company dinners.',
+    faq_events_link: 'See our events page',
     // Page titles
     page_title_home: 'Tavernaki — Greek Restaurant in Plovdiv',
     page_title_menu: 'Menu — 90 Greek Dishes | Tavernaki · Plovdiv',
@@ -417,7 +457,7 @@ const t = {
     footer_nav_gallery:  'Gallery',
     footer_nav_contact:  'Contact',
     footer_nav_reserve:  'Reservations',
-    footer_copyright:    '© 2025 Tavernaki · All rights reserved',
+    footer_copyright:    '© 2026 Tavernaki · All rights reserved',
     footer_delivery:     'Delivery via Glovo · Wolt · Bolt',
     // Menu hero
     menu_hero_title: 'Our Menu',

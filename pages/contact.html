@@ -242,6 +242,25 @@
     </style>
     <!-- Microsoft Clarity: loaded by /js/consent.js ONLY after the visitor accepts (EEA consent requirement). -->
     <script src="/js/consent.js?v=09c8b6c5" defer></script>
+    <style>
+      .directions-link{display:block;margin-top:.5rem;font-size:.85rem;color:var(--forest-dark);text-decoration:underline;text-underline-offset:4px;}
+      .address-card{transition:transform .25s cubic-bezier(.34,1.56,.64,1);}
+      .address-card:hover{transform:translateY(-2px);}
+      .address-card:active{transform:translateY(0);}
+      .address-card:focus-visible{outline:2px solid var(--forest);outline-offset:2px;}
+    </style>
+    <style>
+      .faq{background:var(--stone);padding:5rem 0;}
+      .faq-list{display:grid;grid-template-columns:1fr;column-gap:3.5rem;margin-top:3rem;}
+      @media (min-width:768px){.faq-list{grid-template-columns:1fr 1fr;}}
+      .faq-item{padding:1.5rem 0;border-top:1px solid rgba(13,43,26,.14);}
+      .faq-item h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.35rem;line-height:1.3;color:var(--forest-dark);margin-bottom:.5rem;}
+      .faq-item p{font-family:'DM Sans',sans-serif;font-size:.95rem;line-height:1.7;color:#555;}
+      .faq-item a{color:var(--forest-dark);text-decoration:underline;text-underline-offset:4px;}
+      .faq-item a:hover{text-decoration-thickness:2px;}
+      .faq-item a:active{opacity:.7;}
+      .faq-item a:focus-visible{outline:2px solid var(--forest);outline-offset:3px;}
+    </style>
 </head>
 <body class="bg-stone-50 text-ink font-body">
 
@@ -359,10 +378,10 @@
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--forest); flex-shrink:0;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                                 tavernakiplovdiv@gmail.com
                             </a>
-                            <div style="display:flex; align-items:flex-start; gap:0.75rem; font-family:'DM Sans',sans-serif; font-size:0.9rem; color:#555; padding:0.75rem; background:#fff; box-shadow:0 1px 4px rgba(0,0,0,0.06);">
+                            <a href="https://www.google.com/maps?cid=15232413580984908890" target="_blank" rel="noopener" class="address-card" style="display:flex; align-items:flex-start; gap:0.75rem; font-family:'DM Sans',sans-serif; font-size:0.9rem; color:#555; padding:0.75rem; background:#fff; box-shadow:0 1px 4px rgba(0,0,0,0.06); text-decoration:none;">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--forest); flex-shrink:0; margin-top:2px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                                <span><span data-i18n="contact_address_line1">бул. Пещерско шосе 28а</span><br><span data-i18n="contact_address_line2">кв. Младежки хълм, 4002 Пловдив</span><br><span style="font-size:0.8rem; color:#888; margin-top:4px; display:flex; align-items:center; gap:4px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><span data-i18n="contact_parking_label">Безплатен паркинг</span></span></span>
-                            </div>
+                                <span><span data-i18n="contact_address_line1">бул. Пещерско шосе 28а</span><br><span data-i18n="contact_address_line2">кв. Младежки хълм, 4002 Пловдив</span><br><span style="font-size:0.8rem; color:#888; margin-top:4px; display:flex; align-items:center; gap:4px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><span data-i18n="contact_parking_label">Безплатен паркинг</span></span><span class="directions-link" data-i18n="directions_link">Упътване в Google Maps</span></span>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -396,6 +415,48 @@
                     </div>
                 </div>
 
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ QUESTIONS BEFORE A VISIT ═════════════════════════════════ -->
+    <section class="faq" aria-labelledby="faq-title">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 id="faq-title" class="section-title text-center mb-4" data-i18n="faq_title">Преди да ни посетите</h2>
+            <span class="rule mx-auto block"></span>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h3 data-i18n="faq_book_q">Как да резервирам маса?</h3>
+                    <p><span data-i18n="faq_book_a">Обадете се на 0877 64 62 06.</span></p>
+                </div>
+                <div class="faq-item">
+                    <h3 data-i18n="faq_hours_q">Какво е работното време?</h3>
+                    <p><span data-i18n="faq_hours_a">Отворено е всеки ден от 10:00. От понеделник до събота работим до 00:00, а в неделя до 23:30.</span></p>
+                </div>
+                <div class="faq-item">
+                    <h3 data-i18n="faq_parking_q">Има ли паркинг?</h3>
+                    <p><span data-i18n="faq_parking_a">Да, за гостите на ресторанта паркингът е безплатен. Намираме се на бул. Пещерско шосе 28а в кв. Младежки хълм.</span></p>
+                </div>
+                <div class="faq-item">
+                    <h3 data-i18n="faq_delivery_q">Правите ли доставки?</h3>
+                    <p><span data-i18n="faq_delivery_a">Да. Можете да поръчате през Glovo, Wolt или Bolt, както и по телефона.</span></p>
+                </div>
+                <div class="faq-item">
+                    <h3 data-i18n="faq_garden_q">Имате ли лятна градина?</h3>
+                    <p><span data-i18n="faq_garden_a">Да. Освен топлата вътрешна зала имаме и лятна градина.</span></p>
+                </div>
+                <div class="faq-item">
+                    <h3 data-i18n="faq_music_q">Има ли жива гръцка музика?</h3>
+                    <p><span data-i18n="faq_music_a">При специални поводи организираме тематични вечери с гостуващи оркестри от Гърция. Обадете се, за да научите кога е следващата.</span></p>
+                </div>
+                <div class="faq-item">
+                    <h3 data-i18n="faq_lunch_q">Предлагате ли обедно меню?</h3>
+                    <p><span data-i18n="faq_lunch_a">Да, всеки делничен ден предлагаме обедно меню от прясно приготвени ястия.</span></p>
+                </div>
+                <div class="faq-item">
+                    <h3 data-i18n="faq_events_q">Мога ли да организирам рожден ден или фирмена вечеря?</h3>
+                    <p><span data-i18n="faq_events_a">Да, посрещаме рождени дни, годишнини и фирмени вечери.</span> <a href="/parties" data-i18n="faq_events_link">Вижте страницата за събития</a></p>
+                </div>
             </div>
         </div>
     </section>
@@ -439,7 +500,7 @@
                 </div>
             </div>
             <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8">
-                <div style="font-family:'DM Sans',sans-serif; font-size:0.75rem; color:rgba(240,237,230,0.6);" data-i18n="footer_copyright">© 2025 Tavernaki · Всички права запазени</div>
+                <div style="font-family:'DM Sans',sans-serif; font-size:0.75rem; color:rgba(240,237,230,0.6);" data-i18n="footer_copyright">© 2026 Tavernaki · Всички права запазени</div>
                 <div style="font-family:'DM Sans',sans-serif; font-size:0.75rem; color:rgba(240,237,230,0.6); text-align:center;" data-i18n="footer_delivery">Доставка чрез Glovo · Wolt · Bolt</div>
             </div>
         </div>
@@ -447,7 +508,7 @@
 
     <script src="js/site-config.js?v=9ed88317"></script>
     <script src="js/menu-data.js?v=37571ecc"></script>
-    <script src="js/translations.js?v=1beac406"></script>
+    <script src="js/translations.js?v=8418aa76"></script>
     <script>
         const stickyPhone = document.getElementById('sticky-phone');
         window.addEventListener('scroll', () => {
